@@ -1,5 +1,6 @@
 from src.data_ingest import DataIngestion
 from src.data_preprocess import DataProcessing
+from src.build_model import SimpleLinearRegression
 
 if __name__ == "__main__":
   data_ingest = DataIngestion("./data/advertising.csv")
@@ -9,3 +10,8 @@ if __name__ == "__main__":
 
   data_process = DataProcessing(df)
   outliers = data_process.indentify_outliers_zscore(df["TV"])
+
+  lr_model = SimpleLinearRegression(X, Y)
+  model = lr_model.summary()
+
+  

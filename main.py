@@ -9,9 +9,8 @@ if __name__ == "__main__":
   df.to_csv("./data/sample_df.csv", index=False)
 
   data_process = DataProcessing(df)
-  outliers = data_process.indentify_outliers_zscore(df["TV"])
+  outliers = data_process.identify_outliers_zscore(df["TV"])
 
   lr_model = SimpleLinearRegression(X, Y)
   model = lr_model.summary()
 
-  
